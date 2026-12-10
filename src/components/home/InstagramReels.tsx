@@ -24,8 +24,8 @@ const reelSources = [
   },
   {
     id: "reel-04-7-oct",
-    file: "Vylore%207%20OCT%20Reel%2004_Final.mp4",
-    version: "1792901946194",
+    file: "Ring%20Ad%20Vylore%2019%20Oct_Final.mp4",
+    version: "1792901933170",
     title: "Silver, Simply Shaped",
     caption: "Clean contemporary lines in 925 sterling silver.",
     uploadDate: "2026-10-07",
