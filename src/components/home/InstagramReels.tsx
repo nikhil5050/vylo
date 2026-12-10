@@ -16,7 +16,7 @@ const REELS_BASE = "https://ik.imagekit.io/vyloreimgs/vylore/instagram-section";
 const reelSources = [
   {
     id: "earring-ad-15-oct",
-    file: "Earring%20Ad%20Vylore%2015%20Oct_Final.mp4",
+    file: "Apurva2_Final.mp4",
     version: "1792901936883",
     title: "Made to Be Noticed",
     caption: "Statement sterling silver with a sparkle that turns heads.",
@@ -40,7 +40,7 @@ const reelSources = [
   },
   {
     id: "ring-ad-19-oct",
-    file: "Ring%20Ad%20Vylore%2019%20Oct_Final.mp4",
+    file: "Apoorva1.mp4",
     version: "1792901933170",
     title: "A Ring to Remember",
     caption: "A sterling silver ring designed for moments that matter.",
