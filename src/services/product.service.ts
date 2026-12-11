@@ -173,10 +173,9 @@ export async function getNewArrivals(): Promise<Product[]> {
   return all.slice(0, 4);
 }
 
-// The backend's first four (its oldest products): asks for
-// just that page instead of paging through the entire catalog (and mapping
-// every product) only to throw all but four away.
+// The four newest products. The backend lists oldest first, so this reads the
+// whole catalog and sorts it, but only maps the four that are shown.
 export async function getBestsellers(): Promise<Product[]> {
-  const result = await apiFetch<BackendProductList>("/products?page=1&page_size=4", { auth: false });
-  return Promise.all(result.items.map(mapProduct));
+  const products = await fetchAllBackendProducts();
+  return Promise.all(products.slice(0, 4).map(mapProduct));
 }
