@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { BadgeCheckIcon, GemIcon, LockIcon } from "@/components/icons/Icons";
+import { BadgeCheckIcon, GemIcon, LockIcon, ShieldCheckIcon } from "@/components/icons/Icons";
 import type { Product } from "@/types/product";
 import { formatPrice } from "@/utils/formatPrice";
 import { ProductActions } from "./ProductActions";
@@ -10,6 +10,7 @@ const trustPoints = [
   { icon: LockIcon, label: "Secure Checkout" },
   { icon: GemIcon, label: "Crafted With Care" },
   { icon: BadgeCheckIcon, label: "No Compromise Promise" },
+  { icon: ShieldCheckIcon, label: "Hallmarked & HUID Certified" },
 ];
 
 export function ProductInfo({ product }: { product: Product }) {
@@ -94,7 +95,7 @@ export function ProductInfo({ product }: { product: Product }) {
         <p>Exact delivery timelines are confirmed at checkout.</p>
       </div>
 
-      <ul className="mt-6 grid grid-cols-3 divide-x divide-silver/20 border-t border-silver/30 pt-6">
+      <ul className="mt-6 grid grid-cols-2 gap-y-6 divide-x divide-silver/20 border-t border-silver/30 pt-6 sm:grid-cols-4 max-sm:[&>li:nth-child(2)]:border-r-0">
         {trustPoints.map(({ icon: Icon, label }) => (
           <li key={label} className="flex flex-col items-center gap-2 px-2 text-center">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-burgundy/10 text-burgundy">

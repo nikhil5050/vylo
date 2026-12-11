@@ -36,6 +36,7 @@ interface BackendProduct {
   images: BackendProductImage[];
   variants: BackendProductVariant[];
   stock: number | null;
+  created_at: string;
 }
 
 interface BackendProductList {
@@ -115,7 +116,8 @@ async function fetchAllBackendProducts(categoryId?: number): Promise<BackendProd
     page += 1;
   }
 
-  return all;
+  // The backend lists oldest first; newly added products belong at the top.
+  return all.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.id - a.id);
 }
 
 export async function getAllProducts(): Promise<Product[]> {
@@ -171,7 +173,7 @@ export async function getNewArrivals(): Promise<Product[]> {
   return all.slice(0, 4);
 }
 
-// Same first-4 as getAllProducts().slice(0, 4), but asks the backend for
+// The backend's first four (its oldest products): asks for
 // just that page instead of paging through the entire catalog (and mapping
 // every product) only to throw all but four away.
 export async function getBestsellers(): Promise<Product[]> {

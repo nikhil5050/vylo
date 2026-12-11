@@ -149,7 +149,8 @@ async function fetchAllBackendProducts(): Promise<BackendProduct[]> {
     page += 1;
   }
 
-  return all;
+  // The backend lists oldest first; newly added products belong at the top.
+  return all.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.id - a.id);
 }
 
 export async function getAdminProducts(): Promise<Product[]> {
